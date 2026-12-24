@@ -1,0 +1,67 @@
+# Pipeline One Page 页面配置
+# 修改此文件以指定 Pipeline One Page 汇总页面的位置
+
+# 页面信息
+page:
+  title: "Pipeline One Page"
+  space_id: "019d2d47-ade4-790a-9365-cdefa925d172"  # PMO Core
+  # page_id: ""  # 首次创建后自动填入
+
+# 同步配置
+sync:
+  # 触发频次
+  schedule: "weekly"  # weekly | manual
+
+  # 对比源：PMT 最新数据 ↔ Pipeline One Page content
+  compare:
+    source: PMT   # 以 PMT 为准
+    target: Pipeline One Page content  # 对比目标
+
+  # 变更确认策略
+  auto_apply:
+    - new_pipeline         # 新增 → 自动追加
+    - description_changed  # 描述变更 → 自动更新
+    - status_changed       # 状态变更 → 自动更新
+    - roadmap_changed      # 时间线变更 → 自动更新
+    - owner_changed        # 负责人变更 → 自动更新
+    - tollgate_changed     # 里程碑变更 → 自动更新
+
+  require_confirm:
+    - deleted_pipeline     # 删除 → 需确认
+    - big_bet_changed      # Big Bet 变更 → 需确认
+
+# 页面内容格式
+content:
+  # 按 Big Bet 分组
+  group_by: big_bet
+
+  # 每个 pipeline 显示的字段
+  fields:
+    - pipeline_name
+    - pipeline_id
+    - pipeline_status
+    - pipeline_lead
+    - budget_owner
+    - pipeline_start_month
+    - pipeline_end_month
+    - pipeline_description
+    - scope
+    - objective
+    - big_bets
+    - tollgates_info
+    - project_wiki_url
+
+# 邮件通知配置
+# 发件账号通过 send-email Skill 的 .env 配置（SMTP_USERNAME / SMTP_PASSWORD）
+# 如需更换发件人，在 send-email Skill 目录下配置对应账号
+notification:
+  # 邮件通知
+  method: email
+  # ⚠️ 收件人：使用前改为你自己的邮箱
+  email_to: ron.xing@cn.mcd.com
+  # 发件人：与 send-email Skill 中配置的发件账号一致
+  email_from: ron.xing@cn.mcd.com
+  subject_template: "📊 Pipeline One Page 同步 · {date}"
+  attach_ppt: true
+  # 无变更时仍发送邮件（附 PPT）
+  notify_on_no_change: true
